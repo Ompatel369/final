@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Clipora</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <main class="auth-shell">
+        <section class="auth-panel">
+            <a class="brand auth-brand" href="{{ url_for('home') }}">Clipora</a>
+            <p class="eyebrow">Welcome back</p>
+            <h1>Log in to your gallery</h1>
+
+            {% if error %}
+                <p class="alert">{{ error }}</p>
+            {% endif %}
+
+            <form class="form-card" method="POST">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" required>
+
+                <button class="button primary full" type="submit">Login</button>
+            </form>
+
+            <p class="auth-note">Do not have an account? <a href="{{ url_for('register') }}">Create one</a></p>
+            <a class="text-link" href="{{ url_for('home') }}">Back to home</a>
+        </section>
+    </main>
+</body>
+</html>
