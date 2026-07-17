@@ -36,7 +36,7 @@
                         </div>
                         <div class="media-body">
                             <h2>{{ event[1] }}</h2>
-                            <p>{{ event[2] }}</p>
+                            <p>{{ event[2]|format_date }}</p>
                             <span class="file-badge">QR Code</span>
                             <div class="card-actions">
                                 <a class="button primary" href="{{ url_for('event_page', event_id=event[0]) }}">View Event</a>

@@ -42,7 +42,7 @@
                             </div>
                             <div class="media-body">
                                 <h2>{{ file.name }}</h2>
-                                <p>Uploaded {{ file.uploaded_at }}</p>
+                                <p>Uploaded {{ file.uploaded_at|format_date }}</p>
                                 <span class="file-badge">{% if file.is_video %}Video{% else %}Photo{% endif %}</span>
                                 {% if file.is_video %}
                                     <a class="open-original" href="{{ file.url }}" target="_blank">Open video</a>

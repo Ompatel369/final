@@ -22,6 +22,22 @@ def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
 
 
+def format_date(value):
+    try:
+        if isinstance(value, datetime):
+            date_value = value
+        else:
+            date_value = datetime.fromisoformat(str(value))
+
+        formatted = date_value.strftime("%m/%d/%Y %I:%M %p")
+        return formatted.replace(" 0", " ")
+    except ValueError:
+        return value
+
+
+app.jinja_env.filters["format_date"] = format_date
+
+
 def init_db():
 
     conn = sqlite3.connect("database.db")

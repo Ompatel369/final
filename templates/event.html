@@ -20,7 +20,7 @@
         <section class="page-header">
             <p class="eyebrow">Event gallery</p>
             <h1>{{ event[1] }}</h1>
-            <p>{{ event[2] }}</p>
+            <p>{{ event[2]|format_date }}</p>
             <div class="page-actions">
                 <a class="button primary" href="{{ url_for('upload', event_id=event[0]) }}">Add Media</a>
                 <a class="button secondary" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
@@ -46,7 +46,7 @@
                             </div>
                             <div class="media-body">
                                 <h2>{{ file[0] }}</h2>
-                                <p>Uploaded {{ file[1][:16] }}</p>
+                                <p>Uploaded {{ file[1]|format_date }}</p>
                                 <span class="file-badge">{% if file[0].lower().endswith(("mp4","mov","webm")) %}Video{% else %}Photo{% endif %}</span>
                                 {% if file[0].lower().endswith(("mp4","mov","webm")) %}
                                     <a class="open-original" href="{{ url_for('static', filename='uploads/' + event[3] + '/' + file[0]) }}" target="_blank">Open video</a>
